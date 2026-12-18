@@ -1,13 +1,17 @@
 package cggfcom.example.pruebainicial;
 
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@Controller
 public class HolaController {
+    public HolaController() {
+    }
 
     @GetMapping("/")
-    public String inicio() {
-        return "Spring Boot funcionando en VS Code";
+    public String inicio(Model model) {
+        model.addAttribute("mensaje", "Proyecto listo en VS Code");
+        return "index"; // busca src/main/resources/templates/index.html
     }
 }
